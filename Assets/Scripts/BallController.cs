@@ -1,0 +1,47 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class BallController : MonoBehaviour
+{
+    Rigidbody2D rb;
+    
+    public float maxInitalAngle = 0.6f;
+    public float ballSpeed = 5f;
+    private float startX = 0f;
+    private float maxStartY = 4f;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        Invoke("Serve", 3);
+    }
+
+    private void ResetBall()
+    {
+        float posY = Random.Range(-maxStartY, maxStartY);
+        Vector2 position = new Vector2(startX, posY);
+        transform.position = position;
+
+    }
+
+    // Serve the ball
+    public void Serve()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        Vector2 direction = Vector2.left;
+        if (Random.value < 0.5) direction = Vector2.right;
+        direction.y = Random.Range(-maxInitalAngle, maxInitalAngle);
+        rb.linearVelocity = direction * ballSpeed;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        ScoreZoneController szc = collision.GetComponent<ScoreZoneController>();
+        if (szc)
+        {
+            ResetBall();
+            Serve();
+        }
+    }
+
+
+}
