@@ -36,7 +36,8 @@ public class BallController : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
-    {
+    {       
+
         ScoreZoneController szc = collision.GetComponent<ScoreZoneController>();
         if (szc)
         {
