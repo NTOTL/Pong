@@ -74,6 +74,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce9d11b89e7c0d142a3043cad1ac9fe9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaddleController
+  rb: {fileID: 9022671583068158579}
+  playerId: 0
+  moveSpeed: 5
 --- !u!212 &199867288356809332
 SpriteRenderer:
   m_ObjectHideFlags: 0
