@@ -6,7 +6,7 @@ public class BallController : MonoBehaviour
     Rigidbody2D rb;
 
     public GameManager gameManager;
-    
+
     public float maxInitalAngle = 0.6f;
     public float ballSpeed = 5f;
     private float startX = 0f;
@@ -36,16 +36,23 @@ public class BallController : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
-    {       
+    {
 
-        ScoreZoneController szc = collision.GetComponent<ScoreZoneController>();
-        if (szc)
+        //ScoreZoneController szc = collision.GetComponent<ScoreZoneController>();
+        //if (szc)
+        //{
+        //    gameManager.OnScoreZoneReached(szc.zoneId);
+        //    ResetBall();
+        //    Serve();
+        //}
+
+        if (collision != null)
         {
-            gameManager.OnScoreZoneReached(szc.zoneId);
+            string tag = collision.tag;
+            gameManager.OnScoreZoneReached(tag);
             ResetBall();
             Serve();
         }
+
     }
-
-
 }

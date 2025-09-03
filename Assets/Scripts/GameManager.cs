@@ -16,6 +16,20 @@ public class GameManager : MonoBehaviour
 
     }
 
+    public void OnScoreZoneReached(string zoneTag)
+    {
+        if (zoneTag == "LeftZone")
+        {
+            scorePlayer2++;
+        }
+        if (zoneTag == "RightZone")
+        {
+            scorePlayer1++;
+        }
+
+        UpdateScores();
+    }
+
     private void UpdateScores()
     {
         scoreTextLeft.SetScore(scorePlayer1);

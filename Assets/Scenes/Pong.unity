@@ -204,7 +204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1767741432734956632, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: RightZone
       objectReference: {fileID: 0}
     - target: {fileID: 2978805958771293899, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1240,7 +1240,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1767741432734956632, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: LeftZone
       objectReference: {fileID: 0}
     - target: {fileID: 2978805958771293899, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_LocalPosition.x
