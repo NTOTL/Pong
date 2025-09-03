@@ -36,16 +36,7 @@ public class BallController : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.tag == "LeftZone")
-        {
-            Debug.Log("Ball entered the left score zone.");
-        }
-        if (collision.tag == "RightZone")
-        {
-            Debug.Log("Ball entered the right score zone.");
-        }
-
+    {       
         ScoreZoneController szc = collision.GetComponent<ScoreZoneController>();
         if (szc)
         {
