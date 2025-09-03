@@ -176,6 +176,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9102310459550485879, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
+      propertyPath: zoneId
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -880,6 +884,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1274867396732819058, guid: f7a54cedbcb11d24da16d76753750c93, type: 3}
   m_PrefabInstance: {fileID: 970459449}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1326107502
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1326107503}
+  - component: {fileID: 1326107504}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1326107503
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326107502}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2986.9353, y: 410.8826, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1326107504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326107502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b48e55ea66d52ec4cbd7c0d0cbe3723d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  scoreTextLeft: {fileID: 3410111902041162483}
+  scoreTextRight: {fileID: 1498636196}
 --- !u!1001 &1498636195
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -977,6 +1027,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 739d759f341bc1b4bba26c66b448bf0e, type: 3}
+--- !u!114 &1498636196 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -1094769072126772105, guid: 739d759f341bc1b4bba26c66b448bf0e, type: 3}
+  m_PrefabInstance: {fileID: 1498636195}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5934f82c24f30ff41a5d668002e7b80b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreTextController
 --- !u!224 &1630504439 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7307083495659916981, guid: 739d759f341bc1b4bba26c66b448bf0e, type: 3}
@@ -1113,6 +1174,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9102310459550485879, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
+      propertyPath: zoneId
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1220,11 +1285,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 739d759f341bc1b4bba26c66b448bf0e, type: 3}
+--- !u!114 &3410111902041162483 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -1094769072126772105, guid: 739d759f341bc1b4bba26c66b448bf0e, type: 3}
+  m_PrefabInstance: {fileID: 3410111902041162482}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5934f82c24f30ff41a5d668002e7b80b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreTextController
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 519420032}
+  - {fileID: 1326107503}
   - {fileID: 619394802}
   - {fileID: 1081361515}
   - {fileID: 1181669872}
