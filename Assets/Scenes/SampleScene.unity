@@ -136,6 +136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ScoreZoneRight
       objectReference: {fileID: 0}
+    - target: {fileID: 1767741432734956632, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 2978805958771293899, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9.2
@@ -692,6 +696,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d8e5ecbee6f5f54592cfe402b8eb4fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallController
+  gameManager: {fileID: 1326107504}
   maxInitalAngle: 0.6
   ballSpeed: 5
 --- !u!212 &1081361514
@@ -1133,6 +1138,10 @@ PrefabInstance:
     - target: {fileID: 1767741432734956632, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_Name
       value: ScoreZoneLeft
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767741432734956632, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 2978805958771293899, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_LocalPosition.x

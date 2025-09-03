@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 public class BallController : MonoBehaviour
 {
     Rigidbody2D rb;
+
+    public GameManager gameManager;
     
     public float maxInitalAngle = 0.6f;
     public float ballSpeed = 5f;
@@ -35,9 +37,19 @@ public class BallController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.tag == "LeftZone")
+        {
+            Debug.Log("Ball entered the left score zone.");
+        }
+        if (collision.tag == "RightZone")
+        {
+            Debug.Log("Ball entered the right score zone.");
+        }
+
         ScoreZoneController szc = collision.GetComponent<ScoreZoneController>();
         if (szc)
         {
+            gameManager.OnScoreZoneReached(szc.zoneId);
             ResetBall();
             Serve();
         }
