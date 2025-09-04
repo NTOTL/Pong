@@ -208,7 +208,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2978805958771293899, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.2
+      value: 9.3
       objectReference: {fileID: 0}
     - target: {fileID: 2978805958771293899, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -737,7 +737,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0
   m_GravityScale: 0
   m_Material: {fileID: 6200000, guid: e595b88025e1ceb4894788282f548be8, type: 2}
   m_IncludeLayers:
@@ -1244,7 +1244,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2978805958771293899, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.2
+      value: -9.3
       objectReference: {fileID: 0}
     - target: {fileID: 2978805958771293899, guid: 257e1085d4d497d459c68bbc3b1b002a, type: 3}
       propertyPath: m_LocalPosition.y
