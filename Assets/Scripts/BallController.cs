@@ -49,7 +49,8 @@ public class BallController : MonoBehaviour
         if (collision != null)
         {
             string tag = collision.tag;
-            gameManager.OnScoreZoneReached(tag);
+            //gameManager.OnScoreZoneReached(tag);
+            gameManager.SetScores(tag);
             ResetBall();
             Serve();
         }
