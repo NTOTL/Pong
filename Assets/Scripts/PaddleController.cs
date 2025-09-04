@@ -8,27 +8,27 @@ public class PaddleController : MonoBehaviour
 
     private void Update()
     {
-        float value = ProcessInput();
-        Move(value);
+        float value = GetAxisValue();
+        MovePaddle(value);
     }
 
-    private float ProcessInput()
+    private float GetAxisValue()
     {
-        float movement = 0f;
+        float axisValue = 0f;
         switch (playerId)
         {
             case 1:
-                movement = Input.GetAxis("MovePlayer1");
+                axisValue = Input.GetAxis("MovePlayer1");
                 break;
             case 2:
-                movement = Input.GetAxis("MovePlayer2");
+                axisValue = Input.GetAxis("MovePlayer2");
                 break;
         }
 
-        return movement;
+        return axisValue;
     }
 
-    private void Move(float value)
+    private void MovePaddle(float value)
     {
         Vector2 velocity = rb.linearVelocity;
         velocity.y = value * moveSpeed;
