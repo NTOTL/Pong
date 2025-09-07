@@ -18,10 +18,10 @@ public class PaddleController : MonoBehaviour
         switch (playerId)
         {
             case 1:
-                axisValue = Input.GetAxis("MovePlayer1");
+                axisValue = Input.GetAxis("PaddlePlayer1");
                 break;
             case 2:
-                axisValue = Input.GetAxis("MovePlayer2");
+                axisValue = Input.GetAxis("PaddlePlayer2");
                 break;
         }
 
