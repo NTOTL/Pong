@@ -9,6 +9,8 @@ public class BallController : MonoBehaviour
 
     public float maxInitalAngle = 0.6f;
     public float ballSpeed = 5f;
+    public float speedMultiplier = 1.1f;
+
     private float startX = 0f;
     private float maxStartY = 4f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -55,5 +57,14 @@ public class BallController : MonoBehaviour
             Serve();
         }
 
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        PaddleController paddle = collision.collider.GetComponent<PaddleController>();
+        if (paddle)
+        {
+            rb.linearVelocity *= speedMultiplier;
+        }
     }
 }

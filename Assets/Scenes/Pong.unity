@@ -748,7 +748,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!114 &1081361513
 MonoBehaviour:
@@ -765,6 +765,7 @@ MonoBehaviour:
   gameManager: {fileID: 1326107504}
   maxInitalAngle: 0.67
   ballSpeed: 5
+  speedMultiplier: 1.1
 --- !u!212 &1081361514
 SpriteRenderer:
   m_ObjectHideFlags: 0
