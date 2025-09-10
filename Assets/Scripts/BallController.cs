@@ -16,7 +16,7 @@ public class BallController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Invoke("Serve", 3);
+        //Invoke("Serve", 3);
     }
 
     private void ResetBall()
