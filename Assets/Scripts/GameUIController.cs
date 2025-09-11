@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class GameUI : MonoBehaviour
+public class GameUIController : MonoBehaviour
 {
     public ScoreTextController scoreTextPlayer1, scoreTextPlayer2;
-    public GameObject menuObject;
+    public GameObject gameMenu;
     public BallController ball;
 
     public void UpdateScoreBoard(int scorePlayer1, int scorePlayer2)
@@ -20,7 +20,7 @@ public class GameUI : MonoBehaviour
 
     public void OnStartGameButtonClicked()
     {
-        menuObject.SetActive(false);
+        gameMenu.SetActive(false);
         ball.Serve();
     }
 

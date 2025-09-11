@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
     int scorePlayer1, scorePlayer2;
     
 
-    public GameUI gameUI;
+    public GameUIController gameUI;
 
     /*
     public void OnScoreZoneReached(int zoneId)
