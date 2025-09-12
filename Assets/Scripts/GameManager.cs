@@ -3,6 +3,8 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     int scorePlayer1, scorePlayer2;
+
+    int winScore = 4;
     
 
     public GameUIController gameUI;
@@ -40,7 +42,22 @@ public class GameManager : MonoBehaviour
         if (zoneTag == "RightZone")
             scorePlayer2++;
 
+        CheckWin();
+
         gameUI.UpdateScoreBoard(scorePlayer1, scorePlayer2);
+    }
+
+    public bool CheckWin()
+    {
+        int winnerId = scorePlayer1==winScore? 1 : scorePlayer2 == winScore? 2 : 0;
+
+        if (winnerId != 0 )
+        {
+            gameUI.OnGameWins(winnerId);
+            return true;
+        }
+        return false;
+
     }
 
     

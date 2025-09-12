@@ -1,9 +1,11 @@
+using TMPro;
 using UnityEngine;
 
 public class GameUIController : MonoBehaviour
 {
     public ScoreTextController scoreTextPlayer1, scoreTextPlayer2;
     public GameObject gameMenu;
+    public TextMeshProUGUI winText;
     public BallController ball;
 
     public void UpdateScoreBoard(int scorePlayer1, int scorePlayer2)
@@ -21,7 +23,15 @@ public class GameUIController : MonoBehaviour
     public void OnStartGameButtonClicked()
     {
         gameMenu.SetActive(false);
+        UpdateScoreBoard(0, 0);
+        ball.ResetBall();
         ball.Serve();
+    }
+
+    public void OnGameWins(int winnerId)
+    {
+        gameMenu.SetActive(true);
+        winText.text = $"Player {winnerId} wins!";
     }
 
 

@@ -19,7 +19,7 @@ public class BallController : MonoBehaviour
         //Invoke("Serve", 3);
     }
 
-    private void ResetBall()
+    public void ResetBall()
     {
         float posY = Random.Range(-maxStartY, maxStartY);
         Vector2 position = new Vector2(startX, posY);
@@ -53,8 +53,12 @@ public class BallController : MonoBehaviour
             string tag = collision.tag;
             //gameManager.OnScoreZoneReached(tag);
             gameManager.SetScores(tag);
-            ResetBall();
-            Serve();
+            if (!gameManager.CheckWin())
+            {
+                ResetBall();
+                Serve();
+            }
+
         }
 
     }
