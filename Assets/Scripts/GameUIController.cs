@@ -7,6 +7,7 @@ public class GameUIController : MonoBehaviour
     public GameObject gameMenu;
     public TextMeshProUGUI winText;
     public BallController ball;
+    public GameManager gameManager;
 
     public void UpdateScoreBoard(int scorePlayer1, int scorePlayer2)
     {
@@ -23,9 +24,7 @@ public class GameUIController : MonoBehaviour
     public void OnStartGameButtonClicked()
     {
         gameMenu.SetActive(false);
-        UpdateScoreBoard(0, 0);
-        ball.ResetBall();
-        ball.Serve();
+        gameManager.StartGame();
     }
 
     public void OnGameWins(int winnerId)

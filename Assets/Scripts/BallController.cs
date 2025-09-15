@@ -24,7 +24,6 @@ public class BallController : MonoBehaviour
         float posY = Random.Range(-maxStartY, maxStartY);
         Vector2 position = new Vector2(startX, posY);
         transform.position = position;
-
     }
 
     // Serve the ball

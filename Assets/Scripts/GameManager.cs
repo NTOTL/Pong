@@ -3,11 +3,9 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     int scorePlayer1, scorePlayer2;
-
-    int winScore = 4;
-    
-
+    int winScore = 4;    
     public GameUIController gameUI;
+    public BallController ball;
 
     /*
     public void OnScoreZoneReached(int zoneId)
@@ -15,9 +13,7 @@ public class GameManager : MonoBehaviour
         if (zoneId == 1)
             scorePlayer1++;
         if (zoneId ==2)
-            scorePlayer2++;
-              
-
+            scorePlayer2++; 
     }
 
     public void OnScoreZoneReached(string zoneTag)
@@ -30,17 +26,24 @@ public class GameManager : MonoBehaviour
         {
             scorePlayer1++;
         }
-       
     }
-
     */
+
+    public void StartGame()
+    {
+        scorePlayer1 = 0;
+        scorePlayer2 = 0;
+        gameUI.UpdateScoreBoard(scorePlayer1, scorePlayer2);
+        ball.ResetBall();
+        ball.Serve();
+    }
 
     public void SetScores(string zoneTag)
     {
         if (zoneTag == "LeftZone")
-            scorePlayer1++;
-        if (zoneTag == "RightZone")
             scorePlayer2++;
+        if (zoneTag == "RightZone")
+            scorePlayer1++;
 
         CheckWin();
 
@@ -57,8 +60,5 @@ public class GameManager : MonoBehaviour
             return true;
         }
         return false;
-
-    }
-
-    
+    }    
 }
