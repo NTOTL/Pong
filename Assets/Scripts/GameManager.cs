@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
         if (zoneId ==2)
             scorePlayer2++; 
     }
-
+*/
     public void OnScoreZoneReached(string zoneTag)
     {
         if (zoneTag == "LeftZone")
@@ -26,8 +26,10 @@ public class GameManager : MonoBehaviour
         {
             scorePlayer1++;
         }
+
+        SetScores(zoneTag);
     }
-    */
+    
 
     public void StartGame()
     {
@@ -45,8 +47,6 @@ public class GameManager : MonoBehaviour
             scorePlayer2++;
         if (zoneTag == "RightZone")
             scorePlayer1++;
-
-        CheckWin();
 
         gameUI.UpdateScoreBoard(scorePlayer1, scorePlayer2);
     }
