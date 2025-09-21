@@ -6,7 +6,6 @@ public class GameUIController : MonoBehaviour
     public ScoreTextController scoreTextPlayer1, scoreTextPlayer2;
     public GameObject gameMenu;
     public TextMeshProUGUI winText;
-    public BallController ball;
     public GameManager gameManager;
 
     public void UpdateScoreBoard(int scorePlayer1, int scorePlayer2)

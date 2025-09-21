@@ -37,16 +37,7 @@ public class BallController : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
-    {
-
-        //ScoreZoneController szc = collision.GetComponent<ScoreZoneController>();
-        //if (szc)
-        //{
-        //    gameManager.OnScoreZoneReached(szc.zoneId);
-        //    ResetBall();
-        //    Serve();
-        //}
-
+    {               
         if (collision != null)
         {
             string tag = collision.tag;
