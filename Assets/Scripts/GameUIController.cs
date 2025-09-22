@@ -5,10 +5,13 @@ public class GameUIController : MonoBehaviour
 {
     public ScoreTextController scoreTextPlayer1, scoreTextPlayer2;
     public GameObject gameMenu;
-    public TextMeshProUGUI winText;
-    public BallController ball;
-    public GameManager gameManager;
+    public TextMeshProUGUI winText;    
 
+    private void OnEnable()
+    {
+        GameManager.Instance.OnScore = UpdateScoreBoard; // Subscribe to score change event
+        GameManager.Instance.OnGameOver = OnGameWins;
+    }
     public void UpdateScoreBoard(int scorePlayer1, int scorePlayer2)
     {
         UpdateScores(scorePlayer1, scorePlayer2);
@@ -24,7 +27,8 @@ public class GameUIController : MonoBehaviour
     public void OnStartGameButtonClicked()
     {
         gameMenu.SetActive(false);
-        gameManager.StartGame();
+
+        GameManager.Instance.OnStartGame();
     }
 
     public void OnGameWins(int winnerId)

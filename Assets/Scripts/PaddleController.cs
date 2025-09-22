@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PaddleController : MonoBehaviour
@@ -5,6 +6,19 @@ public class PaddleController : MonoBehaviour
     public Rigidbody2D rb;
     public int playerId;
     public float moveSpeed = 2f;
+
+    private Vector2 startPosition;    
+
+    private void OnEnable()
+    {
+        startPosition = transform.position;
+        GameManager.Instance.OnReset = ResetPaddlePosition; // 
+    }
+
+    private void ResetPaddlePosition()
+    {
+        transform.position = startPosition;
+    }
 
     private void Update()
     {

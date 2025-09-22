@@ -3,9 +3,7 @@ using UnityEngine.InputSystem;
 
 public class BallController : MonoBehaviour
 {
-    Rigidbody2D rb;
-
-    public GameManager gameManager;
+    Rigidbody2D rb;   
 
     public float maxInitalAngle = 0.6f;
     public float ballSpeed = 5f;
@@ -14,12 +12,19 @@ public class BallController : MonoBehaviour
     private float startX = 0f;
     private float maxStartY = 4f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    private void OnEnable()
     {
-        //Invoke("Serve", 3);
+        GameManager.Instance.OnReset = ResetBall; // Receive the notification and fire event handler        
     }
 
-    public void ResetBall()
+    private void ResetBall()
+    {
+        ResetBallPosition();
+        Serve();
+    }
+
+    public void ResetBallPosition()
     {
         float posY = Random.Range(-maxStartY, maxStartY);
         Vector2 position = new Vector2(startX, posY);
@@ -38,26 +43,10 @@ public class BallController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
-        //ScoreZoneController szc = collision.GetComponent<ScoreZoneController>();
-        //if (szc)
-        //{
-        //    gameManager.OnScoreZoneReached(szc.zoneId);
-        //    ResetBall();
-        //    Serve();
-        //}
-
         if (collision != null)
         {
             string tag = collision.tag;
-            //gameManager.OnScoreZoneReached(tag);
-            gameManager.SetScores(tag);
-            if (!gameManager.CheckWin())
-            {
-                ResetBall();
-                Serve();
-            }
-
+            GameManager.Instance.OnScoreZoneReached(tag);
         }
 
     }

@@ -1,11 +1,49 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     int scorePlayer1, scorePlayer2;
-    int winScore = 4;    
-    public GameUIController gameUI;
-    public BallController ball;
+    int winScore = 4;
+    int winnerId;    
+
+    // Observer pattern
+    public Action OnReset; // Event to notify observers to reset the ball and paddles
+    public Action<int, int> OnScore;
+    public Action<int> OnGameOver;
+
+
+    // Singleton pattern
+    private static GameManager _instance;
+    public static GameManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                GameObject obj = new GameObject("GameManager");
+                _instance = obj.AddComponent<GameManager>();
+                DontDestroyOnLoad(obj);
+            }
+            return _instance;
+        }
+    }
+
+    private void Awake()
+    {
+        if (_instance == null)
+        {
+            _instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    // End of Singleton pattern
+
 
     /*
     public void OnScoreZoneReached(int zoneId)
@@ -15,28 +53,30 @@ public class GameManager : MonoBehaviour
         if (zoneId ==2)
             scorePlayer2++; 
     }
-
+ */
     public void OnScoreZoneReached(string zoneTag)
     {
-        if (zoneTag == "LeftZone")
+        SetScores(zoneTag);
+        OnScore?.Invoke(scorePlayer1, scorePlayer2); // Notify observers about the score update
+        if (!CheckWin())
         {
-            scorePlayer2++;
+            OnReset?.Invoke(); // Notify observers to reset the ball and paddles
         }
-        if (zoneTag == "RightZone")
+        else
         {
-            scorePlayer1++;
+            OnGameOver?.Invoke(winnerId); // Notify observers that the game is over
         }
-    }
-    */
 
-    public void StartGame()
+    }
+
+
+    public void OnStartGame()
     {
+        winnerId = 0;
         scorePlayer1 = 0;
         scorePlayer2 = 0;
-        gameUI.UpdateScoreBoard(scorePlayer1, scorePlayer2);
-        ball.ResetBall();
-        ball.SendMessage("Serve", 5f, SendMessageOptions.RequireReceiver);
-        //ball.Serve();
+        OnReset?.Invoke(); // Notify observers to reset the ball and paddles
+        OnScore?.Invoke(scorePlayer1, scorePlayer2); // Notify observers about the score update
     }
 
     public void SetScores(string zoneTag)
@@ -45,21 +85,18 @@ public class GameManager : MonoBehaviour
             scorePlayer2++;
         if (zoneTag == "RightZone")
             scorePlayer1++;
-
-        CheckWin();
-
-        gameUI.UpdateScoreBoard(scorePlayer1, scorePlayer2);
+        //gameUI.UpdateScoreBoard(scorePlayer1, scorePlayer2);
     }
 
     public bool CheckWin()
     {
-        int winnerId = scorePlayer1==winScore? 1 : scorePlayer2 == winScore? 2 : 0;
+        winnerId = scorePlayer1 == winScore ? 1 : scorePlayer2 == winScore ? 2 : 0;
 
-        if (winnerId != 0 )
+        if (winnerId != 0)
         {
-            gameUI.OnGameWins(winnerId);
+            //gameUI.OnGameWins(winnerId);
             return true;
         }
         return false;
-    }    
+    }
 }
