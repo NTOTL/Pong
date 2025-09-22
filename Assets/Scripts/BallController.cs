@@ -42,7 +42,7 @@ public class BallController : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
-    {
+    {               
         if (collision != null)
         {
             string tag = collision.tag;

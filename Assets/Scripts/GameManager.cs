@@ -70,6 +70,7 @@ public class GameManager : MonoBehaviour
     }
 
 
+
     public void OnStartGame()
     {
         winnerId = 0;
@@ -85,7 +86,6 @@ public class GameManager : MonoBehaviour
             scorePlayer2++;
         if (zoneTag == "RightZone")
             scorePlayer1++;
-        //gameUI.UpdateScoreBoard(scorePlayer1, scorePlayer2);
     }
 
     public bool CheckWin()
