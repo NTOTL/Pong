@@ -37,8 +37,8 @@ public class GameManager : MonoBehaviour
         scorePlayer2 = 0;
         gameUI.UpdateScoreBoard(scorePlayer1, scorePlayer2);
         ball.ResetBall();
-        ball.SendMessage("Serve", 5f, SendMessageOptions.RequireReceiver);
-        //ball.Serve();
+        //ball.SendMessage("Serve", 5f, SendMessageOptions.RequireReceiver);
+        ball.Invoke("Serve", 2);
     }
 
     public void SetScores(string zoneTag)
