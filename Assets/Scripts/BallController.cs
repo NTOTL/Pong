@@ -15,7 +15,7 @@ public class BallController : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.OnReset = ResetBall; // Receive the notification and fire event handler        
+        GameManager.Instance.OnReset += ResetBall; // Receive the notification and fire event handler        
     }
 
     private void ResetBall()

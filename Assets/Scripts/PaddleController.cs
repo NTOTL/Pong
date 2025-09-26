@@ -12,7 +12,7 @@ public class PaddleController : MonoBehaviour
     private void OnEnable()
     {
         startPosition = transform.position;
-        GameManager.Instance.OnReset = ResetPaddlePosition; // 
+        GameManager.Instance.OnReset += ResetPaddlePosition; // 
     }
 
     private void ResetPaddlePosition()
