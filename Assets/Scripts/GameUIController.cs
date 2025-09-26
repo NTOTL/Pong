@@ -9,8 +9,8 @@ public class GameUIController : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.OnScore = UpdateScoreBoard; // Subscribe to score change event
-        GameManager.Instance.OnGameOver = OnGameWins;
+        GameManager.Instance.OnScore += UpdateScoreBoard; // Subscribe to score change event
+        GameManager.Instance.OnGameOver += OnGameWins;
     }
     public void UpdateScoreBoard(int scorePlayer1, int scorePlayer2)
     {
